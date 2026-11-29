@@ -78,17 +78,13 @@ Run the automated checks with:
 node tests/runAllTests.mjs
 ```
 
-See [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for the checks performed, their limits, and browser verification status.
 
 ## Project documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Privacy](docs/PRIVACY.md)
-- [Test report](docs/TEST_REPORT.md)
 
 ## Hackathon materials
-
-- [Three-minute demo script](docs/DEMO_SCRIPT.md)
 - [Pitch deck outline and content](docs/PITCH_DECK_OUTLINE.md)
 - [Pitch deck PDF](output/pdf/deo-pitch-deck.pdf)
 
