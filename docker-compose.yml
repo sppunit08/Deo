@@ -8,7 +8,4 @@ services:
       - "${PORT:-3000}:${PORT:-3000}"
     environment:
       - PORT=${PORT:-3000}
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
-      - AI_TIMEOUT_MS=${AI_TIMEOUT_MS:-8000}
     restart: unless-stopped
