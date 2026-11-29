@@ -85,7 +85,6 @@ node tests/runAllTests.mjs
 - [Privacy](docs/PRIVACY.md)
 
 ## Hackathon materials
-- [Pitch deck outline and content](docs/PITCH_DECK_OUTLINE.md)
 - [Pitch deck PDF](output/pdf/deo-pitch-deck.pdf)
 
 Official Round 1, Round 2, and Round 3 competition documents were not present in the project workspace when this README was prepared. Treat deadlines and submission rules as unverified until checked against the original competition documents.
