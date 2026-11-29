@@ -39,11 +39,11 @@ The Dockerfile copies the server and frontend assets into the image and runs `no
 - Original blobs and metadata remain in that browser storage. The HTTP server has no file upload endpoint.
 - Folder names and user preferences are stored separately in LocalStorage.
 - Opening and downloading use browser Blob URLs. Sharing uses the browser Web Share API when available, otherwise it downloads the original file.
-- The app requests Montserrat from Google Fonts. Speech recognition may use a browser vendor service and can require a network connection.
+- Speech recognition may use a browser vendor service and can require a network connection.
 
 ## Current limitations
 
-- No external AI integration is implemented.
+- No external AI integration is implemented. I wanted to explore all the possibilities I can do without using any AI. 
 - Voice recognition and speech synthesis depend on browser support; regional language recognition is not guaranteed.
-- No cross-device sync, account system, encryption claim, backup, or hosting/deployment configuration is included.
+- No cross-device sync, account system, encryption claim, backup, or hosting/deployment configuration is included. The prototype is all to demonstrate what the core flow will eventually look like. 
 - The server is intended for local prototype use; deployment security and production hardening have not been audited.
