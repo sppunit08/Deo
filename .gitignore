@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies & caches
+node_modules/
+npm-debug.log*
+.npm/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+tmp/
+scratch/
+
+# Local browser storage / personal test data
+*.indexeddb
+*.sqlite
+user-uploads/
+private-docs/

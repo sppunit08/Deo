@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deo — Your files. Just Ask.</title>
+  <meta name="description" content="Deo is a voice-first personal file organizer that helps you save, find, and share important documents using natural speech while keeping your files on your device.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <button type="button" class="brand-link" data-nav="home" aria-label="Deo Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+          </svg>
+        </span>
+        <span class="brand-text">DEO</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn is-active" data-nav="home" aria-current="page">Deo</button>
+        <button type="button" class="nav-btn" data-nav="how-it-works">How it works</button>
+        <button type="button" class="nav-btn" data-nav="my-files">
+          My files
+          <span class="nav-count" id="nav-file-count" aria-label="saved documents count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell">
+    <!-- Notification banner -->
+    <div id="notification-region" class="notification-region" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- VIEW: HOME (DEO) -->
+    <section id="view-home" class="app-view is-active" aria-labelledby="hero-heading">
+      <div class="hero-block">
+        <div class="typed-logo-wrap" aria-label="Deo">
+          <span id="typed-logo" class="typed-logo">DEO</span><span class="typed-caret" aria-hidden="true"></span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">Your files. Just Ask.</h1>
+        <p class="hero-subtitle">Stop searching. Just ask.</p>
+
+        <div class="privacy-pill" role="note">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>Your files stay yours.</span>
+        </div>
+      </div>
+
+      <!-- Central Voice Stage -->
+      <section class="voice-stage card" aria-label="Voice search and controls">
+        <div class="voice-controls-top">
+          <div class="control-group">
+            <label for="speech-lang-select" class="control-label">Speech language</label>
+            <select id="speech-lang-select" class="select-input">
+              <option value="en-IN">English / Hinglish (India)</option>
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+              <option value="en-US">English (General)</option>
+            </select>
+          </div>
+
+          <div class="control-toggles">
+            <button type="button" id="toggle-voice-reply" class="chip-toggle is-on" aria-pressed="true">
+              Voice replies: On
+            </button>
+            <button type="button" id="toggle-large-text" class="chip-toggle" aria-pressed="false">
+              Large text: Off
+            </button>
+          </div>
+        </div>
+
+        <div class="mic-hub">
+          <button
+            type="button"
+            id="main-mic-btn"
+            class="mic-circle"
+            aria-label="Tap to ask for a file by voice"
+            aria-pressed="false"
+          >
+            <span class="mic-pulse" aria-hidden="true"></span>
+            <svg class="mic-icon" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+              <path d="M5 10a7 7 0 0 0 14 0"></path>
+              <line x1="12" y1="17" x2="12" y2="22"></line>
+              <line x1="8" y1="22" x2="16" y2="22"></line>
+            </svg>
+          </button>
+
+          <div id="waveform" class="waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <p id="voice-status-text" class="voice-status" aria-live="polite">
+            Tap the microphone and ask naturally — or type below.
+          </p>
+        </div>
+
+        <!-- Editable Transcript / Text Search -->
+        <form id="search-form" class="search-form" role="search">
+          <label for="search-transcript-input" class="sr-only">Search or edit what you asked</label>
+          <div class="search-input-row">
+            <input
+              id="search-transcript-input"
+              type="search"
+              class="text-input search-input"
+              placeholder='Try: "Mhara doctor ri parchi de do sa" or "Aadhaar card"'
+              autocomplete="off"
+            >
+            <button type="submit" id="search-submit-btn" class="btn btn-primary">Find file</button>
+            <button type="button" id="search-clear-btn" class="btn btn-ghost" hidden>Clear</button>
+          </div>
+          <div class="search-helper-row">
+            <span class="helper-hint">
+              Recognized words can always be edited here before or after searching.
+            </span>
+            <div class="quick-prompts" aria-label="Example questions">
+              <button type="button" class="prompt-chip" data-query="Mhara doctor ri parchi de do sa">Doctor ri parchi</button>
+              <button type="button" class="prompt-chip" data-query="Give me my Aadhaar card">Aadhaar card</button>
+              <button type="button" class="prompt-chip" data-query="Maare goda ri parchi nikaal do sahab">Goda ri parchi</button>
+              <button type="button" class="prompt-chip" data-query="Show my college notes">College notes</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="stage-actions">
+          <button type="button" id="home-upload-btn" class="btn btn-secondary btn-lg">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Save a new file
+          </button>
+          <input id="file-upload-input" type="file" class="sr-only" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.doc,.docx,.csv,*/*">
+        </div>
+      </section>
+
+      <!-- Search Results Section -->
+      <section id="results-section" class="results-section" aria-label="Search results" hidden>
+        <div class="section-header">
+          <h2 id="results-heading" class="section-title">Matching file</h2>
+          <button type="button" id="reset-results-btn" class="btn btn-ghost btn-sm">Done</button>
+        </div>
+        <div id="results-container" class="results-container"></div>
+      </section>
+
+      <!-- Quick Access & Folders -->
+      <div class="home-grid">
+        <section class="card panel-card" aria-labelledby="quick-access-heading">
+          <div class="section-header">
+            <h2 id="quick-access-heading" class="section-title">Quick-access documents</h2>
+            <button type="button" class="link-btn" data-nav="my-files">View all</button>
+          </div>
+          <div id="quick-access-list" class="doc-list"></div>
+        </section>
+
+        <section class="card panel-card" aria-labelledby="folders-heading">
+          <div class="section-header">
+            <h2 id="folders-heading" class="section-title">Find folders</h2>
+            <button type="button" id="home-new-folder-btn" class="link-btn">+ New folder</button>
+          </div>
+          <div id="home-folders-list" class="folder-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW: HOW IT WORKS -->
+    <section id="view-how-it-works" class="app-view" aria-labelledby="how-heading" hidden>
+      <div class="page-head">
+        <h1 id="how-heading" class="page-title">How Deo works</h1>
+        <p class="page-lead">
+          Deo remembers what you tell it about your files — never by reading inside your private documents.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="card step-card">
+          <span class="step-num">1</span>
+          <h2>Save &amp; describe</h2>
+          <p>Upload any prescription, ID card, bill, or study note. Deo asks: <em>"What should I remember this file as?"</em> Speak or type in your own words.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-num">2</span>
+          <h2>Ask naturally</h2>
+          <p>Tap the big microphone and ask in English, Hindi, Hinglish, or Marwadi-style phrases you taught it. Edit the text anytime if the browser mishears a word.</p>
+        </article>
+        <article class="card step-card">
+          <span class="step-num">3</span>
+          <h2>Confirm &amp; open</h2>
+          <p>Deo matches your request against your saved descriptions, categories, tags, and folder names. When multiple files match, Deo always asks you to choose first.</p>
+        </article>
+      </div>
+
+      <div class="info-columns">
+        <section class="card panel-card">
+          <h2>Your files stay yours</h2>
+          <ul class="plain-list">
+            <li><strong>No file reading:</strong> Deo never runs OCR, never extracts PDF text, and never scans your images.</li>
+            <li><strong>Stored on your device:</strong> Original files and descriptions are saved locally in your browser's IndexedDB storage.</li>
+            <li><strong>Important browser note:</strong> Because files live inside this browser on this device, clearing browser site data deletes them. Keep backups of critical originals.</li>
+            <li><strong>Optional organization help:</strong> Smart folder suggestions are optional and only look at your typed description and filename — never the file itself.</li>
+          </ul>
+        </section>
+
+        <section class="card panel-card">
+          <h2>Speech &amp; language honesty</h2>
+          <ul class="plain-list">
+            <li><strong>Browser speech support:</strong> Voice recognition uses your browser's built-in speech engine (best in Google Chrome and Microsoft Edge).</li>
+            <li><strong>Regional expressions:</strong> Browsers do not natively recognize Marwadi. When you save descriptions with familiar words like <em>parchi</em> or <em>goda</em>, Deo matches common spellings and lets you edit any misheard transcript.</li>
+            <li><strong>Always works without voice:</strong> You can type, browse folders, and open or share files in any modern browser.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- VIEW: MY FILES -->
+    <section id="view-my-files" class="app-view" aria-labelledby="library-heading" hidden>
+      <div class="page-head library-head">
+        <div>
+          <h1 id="library-heading" class="page-title">My files</h1>
+          <p class="page-lead">All documents saved in this browser. Select any file to open, edit, move, share, or download.</p>
+        </div>
+        <div class="library-head-actions">
+          <button type="button" id="library-demo-btn" class="btn btn-ghost">Load sample demo files</button>
+          <button type="button" id="library-upload-btn" class="btn btn-primary">Save a new file</button>
+        </div>
+      </div>
+
+      <div class="card library-toolbar">
+        <div class="toolbar-row">
+          <div class="control-group grow">
+            <label for="library-filter-input" class="control-label">Filter library</label>
+            <input id="library-filter-input" type="search" class="text-input" placeholder="Filter by description, filename, tag...">
+          </div>
+          <div class="control-group">
+            <label for="library-folder-select" class="control-label">Folder</label>
+            <select id="library-folder-select" class="select-input">
+              <option value="all">All folders</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="library-category-select" class="control-label">Category</label>
+            <select id="library-category-select" class="select-input">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-footer">
+          <span id="library-stats" class="muted-text">0 documents</span>
+          <div class="toolbar-folder-actions">
+            <button type="button" id="library-new-folder-btn" class="btn btn-ghost btn-sm">+ Create folder</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="library-folders-bar" class="folder-pills" aria-label="Filter by folder"></div>
+      <div id="library-list" class="library-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-privacy">Deo stores files locally in this browser and never reads inside your documents.</p>
+      <div class="footer-meta">
+        <span id="ai-mode-badge" class="status-badge">Manual mode</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SAVE / DESCRIBE FILE -->
+  <div id="upload-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="upload-modal-title">What should I remember this file as?</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="upload-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="upload-form" class="modal-body">
+        <div class="file-chosen-box" id="upload-file-summary">No file chosen yet.</div>
+
+        <div class="form-field">
+          <div class="field-label-row">
+            <label for="upload-description" class="field-label">Describe this file in your own words</label>
+            <button type="button" id="upload-mic-btn" class="btn btn-ghost btn-sm">
+              Speak description
+            </button>
+          </div>
+          <textarea
+            id="upload-description"
+            class="text-input textarea-input"
+            rows="3"
+            required
+            placeholder='Example: "Dr. Sharma knee prescription from November — goda ri parchi"'
+          ></textarea>
+          <p id="upload-voice-hint" class="field-hint">You can speak or type, and edit the words freely.</p>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-field">
+            <label for="upload-category" class="field-label">Category</label>
+            <select id="upload-category" class="select-input"></select>
+          </div>
+          <div class="form-field">
+            <label for="upload-folder" class="field-label">Folder</label>
+            <select id="upload-folder" class="select-input"></select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="upload-tags" class="field-label">Helpful words / tags (optional, comma-separated)</label>
+          <input id="upload-tags" type="text" class="text-input" placeholder="e.g., parchi, knee, goda, prescription">
+        </div>
+
+        <!-- Optional Organization Suggestion Panel -->
+        <div class="suggestion-box" id="upload-suggestion-box">
+          <div class="suggestion-header">
+            <span class="field-label">Organization helper</span>
+            <button type="button" id="suggest-org-btn" class="btn btn-ghost btn-sm">Suggest category &amp; folder</button>
+          </div>
+          <p id="suggestion-status-text" class="field-hint">
+            Manual selection works anytime. You can also ask for a suggestion based only on your description and filename.
+          </p>
+          <div id="suggestion-preview" class="suggestion-preview" hidden></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="upload-modal">Cancel</button>
+          <button type="submit" id="upload-save-btn" class="btn btn-primary">Save document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT DOCUMENT METADATA -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="edit-modal-title">Edit file details</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="edit-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="edit-form" class="modal-body">
+        <input type="hidden" id="edit-doc-id">
+        <div class="file-chosen-box" id="edit-file-summary"></div>
+
+        <div class="form-field">
+          <label for="edit-description" class="field-label">Description</label>
+          <textarea id="edit-description" class="text-input textarea-input" rows="3" required></textarea>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-field">
+            <label for="edit-category" class="field-label">Category</label>
+            <select id="edit-category" class="select-input"></select>
+          </div>
+          <div class="form-field">
+            <label for="edit-folder" class="field-label">Folder</label>
+            <select id="edit-folder" class="select-input"></select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="edit-tags" class="field-label">Tags (comma-separated)</label>
+          <input id="edit-tags" type="text" class="text-input">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="edit-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE FOLDER -->
+  <div id="folder-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="folder-modal-title">Create a folder</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="folder-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="folder-form" class="modal-body">
+        <div class="form-field">
+          <label for="new-folder-name" class="field-label">Folder name</label>
+          <input id="new-folder-name" type="text" class="text-input" required maxlength="50" placeholder="e.g., Dada Medical, Bills, College">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="folder-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW FILE -->
+  <div id="preview-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h2 id="preview-modal-title">Document preview</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="preview-modal" aria-label="Close">&times;</button>
+      </div>
+      <div id="preview-modal-body" class="modal-body preview-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="preview-download-btn" class="btn btn-secondary">Download</button>
+        <button type="button" id="preview-share-btn" class="btn btn-primary">Share</button>
+        <button type="button" class="btn btn-ghost" data-close-modal="preview-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM DELETE -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-title">Delete this document?</h2>
+        <button type="button" class="icon-close-btn" data-close-modal="delete-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-modal-text">This removes the saved file from this browser. This action cannot be undone.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="delete-modal">Keep file</button>
+          <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete file</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

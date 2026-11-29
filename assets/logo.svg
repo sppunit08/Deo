@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none" aria-label="Deo logo">
+  <rect x="2" y="4" width="32" height="32" rx="16" fill="#141414"/>
+  <path d="M18 11.5a3.2 3.2 0 0 0-3.2 3.2v4.8a3.2 3.2 0 1 0 6.4 0v-4.8a3.2 3.2 0 0 0-3.2-3.2Z" fill="#F7F3EC"/>
+  <path d="M12.5 19.5a5.5 5.5 0 0 0 11 0" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M18 25v3.5M15 28.5h6" stroke="#F7F3EC" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="44" y="27" fill="#141414" font-family="Montserrat, system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="2">DEO</text>
+</svg>
